@@ -49,6 +49,7 @@ This repository serves as a comprehensive **Machine Learning Hub**. Each topic c
 | **06** | [**Bayesian Networks**](./Bayesian_Network/) | [`Bayesian_Network_Inference.ipynb`](./Bayesian_Network/Bayesian_Network_Inference.ipynb)<br>[`Text_Classification_Naive_Bayes.ipynb`](./Bayesian_Network/Text_Classification_Naive_Bayes.ipynb) | Medical Pulmonary Diagnosis ($S, L, C, X$)<br>SMS Spam Collection (5,572 messages) | DAG Topology, Factorization, Variable Elimination, Belief Propagation, From-scratch Naive Bayes, Laplace Smoothing, 8 NLP Pipelines, LLR | `Completed` |
 | **07** | [**Support Vector Machines**](./SVM/) | [`Linear_vs_Nonlinear_SVM.ipynb`](./SVM/Linear_vs_Nonlinear_SVM.ipynb)<br>[`Study_SVM_Parameters.ipynb`](./SVM/Study_SVM_Parameters.ipynb) | Synthetic 2D ($N=500$)<br>Iris Binary ($N=100$)<br>Overlapping Blobs ($N=300$) | Maximum Margin, Primal/Dual, KKT Conditions, Kernel Trick, Margin Width ($2/\Vert\mathbf{w}\Vert_2$), Parameter Sweeps ($C, \gamma$), Hard vs. Soft Margin, `GridSearchCV` | `Completed` |
 | **08** | [**Ensemble Learning**](./Ensemble_Learning/) | [`Bagging_vs_Boosting.ipynb`](./Ensemble_Learning/Bagging_vs_Boosting.ipynb)<br>[`Investigating_Parameter_Effects.ipynb`](./Ensemble_Learning/Investigating_Parameter_Effects.ipynb) | Synthetic (Easy, Hard, Multi)<br>Breast Cancer<br>Digits | Bias-Variance Decomposition, `BaggingClassifier`, `AdaBoostClassifier`, `GradientBoostingClassifier`, Stacking, Hard/Soft Voting, Nested CV, MDI vs. Permutation | `Completed` |
+| **09** | [**Discriminative & Graphical Models**](./DGModel/) | [`logistic_regression_maxent.ipynb`](./DGModel/logistic_regression_maxent.ipynb)<br>[`crf_pos_tagging.ipynb`](./DGModel/crf_pos_tagging.ipynb) | 20 Newsgroups (`sci.med` vs `sci.space`, $N=1,977$)<br>Penn Treebank (1,400 sents, 12 tags) | Pure-NumPy LogReg (GD), MaxEnt (GIS, IIS, GD), Linear-Chain CRF (Forward-Backward, Viterbi, L-BFGS), HMM (Baum-Welch), MEMM, BiLSTM-CRF, Tree-CRF, Skip-CRF | `Completed` |
 
 ---
 
@@ -277,6 +278,34 @@ This repository serves as a comprehensive **Machine Learning Hub**. Each topic c
 
 ---
 
+### Module 9 — Discriminative & Graphical Models (DGModel)
+
+<details open>
+<summary><b>Click to expand Module 9 details</b></summary>
+
+**Folder**: [`DGModel/`](./DGModel/) | **Specification**: [`HW_Programming_EL.pdf`](./DGModel/HW_Programming_EL.pdf) | **Documentation**: [`README.md`](./DGModel/README.md)
+
+- **Problem 1 — Implementing Logistic Regression and Maximum Entropy from Scratch** ([`logistic_regression_maxent.ipynb`](./DGModel/logistic_regression_maxent.ipynb))
+  - **Dataset & Preprocessing**: 20 Newsgroups binary subset (`sci.med` vs. `sci.space`, $N = 1,977$ documents), 70/30 stratified train/test split ($N_{\text{tr}} = 1,383, N_{\text{te}} = 594$). Vectorized via `TfidfVectorizer(max_features=1000, stop_words='english')` fitted exclusively on training data ($94.70\%$ sparsity), alongside Z-score `StandardScaler` analysis.
+  - **Pure-NumPy Implementations**: Implemented binary `ScratchLogisticRegression` (sigmoid activation, regularized log-loss, Gradient Descent) and `ScratchMaxEnt` supporting **Generalized Iterative Scaling (GIS)** ($C_{\text{GIS}} = 13.42$), **Improved Iterative Scaling (IIS)** with vectorized Newton-Raphson updates, and **Gradient Descent**.
+  - **Theoretical & Empirical Equivalence**: Verified algebraic binary equivalence ($\mathbf{w} = \boldsymbol{\lambda}_1 - \boldsymbol{\lambda}_0$) with a **$r = 0.996715$ Pearson weight correlation** between LogReg GD and MaxEnt GD, while contrasting Hessian conditioning (`StandardScaler` boosts LogReg GD from $96.63\%$ to $97.14\%$) against iterative scaling constraints.
+  - **Discriminative vs. Generative Benchmark**: Benchmarked against `MultinomialNB` ($96.97\%$) and `GaussianNB` ($97.47\%$, $31.86$ ms). MaxEnt GIS achieves peak accuracy (**98.15%**) and ROC-AUC (**99.77%**) by directly optimizing conditional likelihood over correlated TF-IDF features.
+  - **4 Embedded High-DPI Visualizations**: Figure 1 (EDA class balance, document length, and TF-IDF $L_1$ mass distribution), Figure 2 (Full & zoomed convergence trajectories comparing GD, GIS, and IIS), Figure 3 (Multi-metric benchmark, log-scale latency, ROC curves, and Confusion Matrix), and Figure 4 (Top `sci.space`/`sci.med` feature weights and LogReg-MaxEnt weight alignment scatter plot).
+  - **Best Metric**: Scratch MaxEnt GIS achieves **98.15%** Test Accuracy, **98.14%** F1-Score, and **99.77%** ROC-AUC; Scratch MaxEnt IIS reaches **97.64%** in just 60 steps.
+
+- **Problem 2 — Implementing Conditional Random Fields for Part-of-Speech (POS) Tagging** ([`crf_pos_tagging.ipynb`](./DGModel/crf_pos_tagging.ipynb))
+  - **Dataset & Binary Feature Encoding**: Aligned tagged and constituency-parsed sentences from NLTK Penn Treebank (`universal_tagset`, 1,400 sentences, 12 POS tags: $26,905$ train tokens, $8,589$ test tokens), encoded into sparse binary feature matrix $\Phi_{\text{tr}} \in \{0, 1\}^{26905 \times 19896}$.
+  - **Linear-Chain CRF from Scratch**: Implemented log-space Forward-Backward algorithm for $\log Z(\mathbf{x})$ and exact node/edge marginals, Viterbi MAP decoding, and both L-BFGS-B ($95.70\%$) and Mini-Batch SGD ($95.44\%$) training, verified at **$98.07\%$ prediction agreement** with `sklearn-crfsuite` ($95.97\%$).
+  - **Cross-Model Sequence Benchmark**: Evaluated against **HMM with Baum-Welch EM** ($83.34\%$ acc, monotonic log-likelihood improvement), locally normalized **MEMM** ($95.65\%$), and neural **PyTorch BiLSTM-CRF** ($89.23\%$).
+  - **Per-Tag Analysis & Feature Ablation**: Computed Precision/Recall/F1 across all 12 POS tags (`PRON` 100.00%, `DET` 99.20%, `NOUN` 95.32%, `ADJ` 82.20%), diagnosed top confusions (`ADJ <-> NOUN`, `VERB <-> NOUN`), and quantified ablation gains (`Unigrams` $90.69\% \to$ `+Context` $92.57\% \to$ `+Morphology` $95.70\%$).
+  - **Complex CRF Extensions**: Implemented **Tree-Structured CRF** over Penn Treebank parse trees with exact Tree Belief Propagation ($95.33\%$ acc, $257.38$ ms inference) and **Skip-Chain CRF** with vectorized damped Loopy BP and Bethe free energy ($94.75\%$).
+  - **5 Embedded High-DPI Visualizations**: Figure 1 (Penn Treebank tag frequency and sentence lengths), Figure 2 (Multi-model scores, per-tag F1 breakdown, and $12 \times 12$ confusion matrix), Figure 3 (State transition matrices for CRF, HMM, and BiLSTM-CRF), Figure 4 (Feature ablation & L-BFGS vs. SGD convergence), and Figure 5 (Linear vs. Tree vs. Skip-Chain CRF comparison & long-range identical-word skip potentials).
+  - **Best Metric**: Scratch Linear-Chain CRF (L-BFGS-B) achieves **95.70%** Token Accuracy and **95.64%** Macro F1 ($98.07\%$ match with `sklearn-crfsuite`); Tree-Structured CRF achieves **95.33%** accuracy with fastest inference ($257.38$ ms).
+
+</details>
+
+---
+
 ## Directory Structure
 
 ```text
@@ -332,6 +361,12 @@ Machine-Learning-Labs/
 │   ├── Bagging_vs_Boosting.ipynb                                   # Problem 1: Comparing Bagging and Boosting
 │   ├── Investigating_Parameter_Effects.ipynb                       # Problem 2: Parameter Effects, Stacking, Nested CV
 │   └── README.md                                                   # Ensemble Learning module documentation
+│
+├── DGModel/
+│   ├── HW_Programming_EL.pdf                                       # Problem specification
+│   ├── logistic_regression_maxent.ipynb                            # Problem 1: Logistic Regression & MaxEnt from Scratch
+│   ├── crf_pos_tagging.ipynb                                       # Problem 2: Conditional Random Fields for POS Tagging
+│   └── README.md                                                   # Discriminative & Graphical Models documentation
 │
 ├── agents/
 │   └── rules.md                                                    # Working principles and development guidelines
@@ -397,6 +432,7 @@ jupyter notebook
   - `Bayesian_Network_HW_EL.pdf`
   - `SVM_Lab.pdf`
   - `Ensemble_HW_Programming_EL.pdf`
+  - `HW_Programming_EL.pdf` (Discriminative & Graphical Models)
   - `1.BayesNet - Intro.pdf`
   - `5.NaiveBayes.pdf`
 - **Book References**:
@@ -410,6 +446,7 @@ jupyter notebook
   - _Statistical Learning Theory_ by Vladimir N. Vapnik.
   - _Learning with Kernels_ by Bernhard Schölkopf and Alexander J. Smola.
   - _The Elements of Statistical Learning_ by Trevor Hastie, Robert Tibshirani, and Jerome Friedman.
+  - _An Introduction to Conditional Random Fields_ by Charles Sutton and Andrew McCallum.
 
 ---
 
