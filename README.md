@@ -49,7 +49,7 @@ This repository serves as a comprehensive **Machine Learning Hub**. Each topic c
 | **06** | [**Bayesian Networks**](./Bayesian_Network/) | [`Bayesian_Network_Inference.ipynb`](./Bayesian_Network/Bayesian_Network_Inference.ipynb)<br>[`Text_Classification_Naive_Bayes.ipynb`](./Bayesian_Network/Text_Classification_Naive_Bayes.ipynb) | Medical Pulmonary Diagnosis ($S, L, C, X$)<br>SMS Spam Collection (5,572 messages) | DAG Topology, Factorization, Variable Elimination, Belief Propagation, From-scratch Naive Bayes, Laplace Smoothing, 8 NLP Pipelines, LLR | `Completed` |
 | **07** | [**Support Vector Machines**](./SVM/) | [`Linear_vs_Nonlinear_SVM.ipynb`](./SVM/Linear_vs_Nonlinear_SVM.ipynb)<br>[`Study_SVM_Parameters.ipynb`](./SVM/Study_SVM_Parameters.ipynb) | Synthetic 2D ($N=500$)<br>Iris Binary ($N=100$)<br>Overlapping Blobs ($N=300$) | Maximum Margin, Primal/Dual, KKT Conditions, Kernel Trick, Margin Width ($2/\Vert\mathbf{w}\Vert_2$), Parameter Sweeps ($C, \gamma$), Hard vs. Soft Margin, `GridSearchCV` | `Completed` |
 | **08** | [**Ensemble Learning**](./Ensemble_Learning/) | [`Bagging_vs_Boosting.ipynb`](./Ensemble_Learning/Bagging_vs_Boosting.ipynb)<br>[`Investigating_Parameter_Effects.ipynb`](./Ensemble_Learning/Investigating_Parameter_Effects.ipynb) | Synthetic (Easy, Hard, Multi)<br>Breast Cancer<br>Digits | Bias-Variance Decomposition, `BaggingClassifier`, `AdaBoostClassifier`, `GradientBoostingClassifier`, Stacking, Hard/Soft Voting, Nested CV, MDI vs. Permutation | `Completed` |
-| **09** | [**Discriminative & Graphical Models**](./DGModel/) | [`logistic_regression_maxent.ipynb`](./DGModel/logistic_regression_maxent.ipynb)<br>[`crf_pos_tagging.ipynb`](./DGModel/crf_pos_tagging.ipynb) | 20 Newsgroups (`sci.med` vs `sci.space`, $N=1,977$)<br>Penn Treebank (1,400 sents, 12 tags) | Pure-NumPy LogReg (GD), MaxEnt (GIS, IIS, GD), Linear-Chain CRF (Forward-Backward, Viterbi, L-BFGS), HMM (Baum-Welch), MEMM, BiLSTM-CRF, Tree-CRF, Skip-CRF | `Completed` |
+| **09** | [**Discriminative & Generative Models**](./DGModel/) | [`logistic_regression_maxent.ipynb`](./DGModel/logistic_regression_maxent.ipynb)<br>[`crf_pos_tagging.ipynb`](./DGModel/crf_pos_tagging.ipynb) | 20 Newsgroups (`sci.med` vs `sci.space`, $N=1,977$)<br>Penn Treebank (1,400 sents, 12 tags) | Pure-NumPy LogReg (GD), MaxEnt (GIS, IIS, GD), Linear-Chain CRF (Forward-Backward, Viterbi, L-BFGS), HMM (Baum-Welch), MEMM, BiLSTM-CRF, Tree-CRF, Skip-CRF | `Completed` |
 
 ---
 
@@ -183,7 +183,7 @@ This repository serves as a comprehensive **Machine Learning Hub**. Each topic c
   - **Fitness Metric**: Non-linear squared fitness $\text{Fitness}(h) = (\text{correct}(h))^2$ providing super-linear selection amplification.
   - **Hyperparameter Grid Search**: $4 \times 4$ factorial search across $r \in [0.2, 0.5, 0.8, 1.0]$ and $m \in [0.01, 0.05, 0.1, 0.2]$ over 80 runs; reveals single-rule conjunctive ceiling at 83.33%.
   - **Variable-Length Crossover (Task c)**: GABIL modulo-8 offset-aligned crossover ($pt_1 \equiv pt_2 \pmod 8$) with parsimony pressure ($\lambda = 0.5$); achieves 100.0% accuracy with concise DNF rule sets.
-  - **Best Metric**: Variable-length GA achieves 100.0% accuracy across 10/10 independent Monte Carlo trials (mean convergence: 28.6 generations).
+  - **Best Metric**: Variable-length GA achieves 100.0% accuracy across 9/10 independent Monte Carlo trials (90.0% success rate, mean convergence: 23.1 generations, optimal 2-rule 16-bit DNF).
 
 </details>
 
@@ -278,7 +278,7 @@ This repository serves as a comprehensive **Machine Learning Hub**. Each topic c
 
 ---
 
-### Module 9 — Discriminative & Graphical Models (DGModel)
+### Module 9 — Discriminative & Generative Models (DGModel)
 
 <details open>
 <summary><b>Click to expand Module 9 details</b></summary>
@@ -366,7 +366,7 @@ Machine-Learning-Labs/
 │   ├── HW_Programming_EL.pdf                                       # Problem specification
 │   ├── logistic_regression_maxent.ipynb                            # Problem 1: Logistic Regression & MaxEnt from Scratch
 │   ├── crf_pos_tagging.ipynb                                       # Problem 2: Conditional Random Fields for POS Tagging
-│   └── README.md                                                   # Discriminative & Graphical Models documentation
+│   └── README.md                                                   # Discriminative & Generative Models documentation
 │
 ├── agents/
 │   └── rules.md                                                    # Working principles and development guidelines
@@ -432,7 +432,7 @@ jupyter notebook
   - `Bayesian_Network_HW_EL.pdf`
   - `SVM_Lab.pdf`
   - `Ensemble_HW_Programming_EL.pdf`
-  - `HW_Programming_EL.pdf` (Discriminative & Graphical Models)
+  - `HW_Programming_EL.pdf` (Discriminative & Generative Models)
   - `1.BayesNet - Intro.pdf`
   - `5.NaiveBayes.pdf`
 - **Book References**:

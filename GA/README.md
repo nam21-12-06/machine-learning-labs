@@ -148,10 +148,10 @@ To allow variable numbers of rules without corrupting attribute slots:
 | Metric | Single-Rule GA (Fixed $L=8$) | Variable-Length GA (Dynamic $L=8k$) | Improvement / Gain |
 | :--- | :---: | :---: | :---: |
 | **Max Classification Accuracy** | 83.33% | **100.00%** | **+16.67% (Perfect DNF Learning)** |
-| **Success Rate (100% Accuracy)** | 0.0% (0/10) | **100.0% (10/10)** | **100% Reliability** |
-| **Mean Convergence Generation** | 0.4 +/- 0.5 | 28.6 +/- 8.4 | Deeper exploration of DNF space |
-| **Mean Execution Runtime** | 36.42 ms | 507.82 ms | Scales gracefully with variable length |
-| **Final Rule Set Complexity** | Fixed $k = 1$ rule | $\bar{k} = 2.4 \pm 0.8$ rules | Parsimony penalty prevents bloat |
+| **Success Rate (100% Accuracy)** | 0.0% (0/10) | **90.0% (9/10)** | **High Reliability** |
+| **Mean Convergence Generation** | 0.6 +/- 0.5 | 23.1 generations | Deeper exploration of DNF space |
+| **Mean Execution Runtime** | 888.43 ms | 1517.40 ms | Scales gracefully with variable length |
+| **Final Rule Set Complexity** | Fixed $k = 1$ rule | Optimal $k = 2$ rules (16 bits) | Parsimony penalty prevents bloat |
 
 ### Decoded Optimal Solution
 ```text

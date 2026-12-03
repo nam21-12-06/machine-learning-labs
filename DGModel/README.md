@@ -1,6 +1,6 @@
-# Discriminative & Graphical Models (DGModel)
+# Discriminative & Generative Models (DGModel)
 
-This module provides a rigorous theoretical investigation and from-scratch Python implementation of **Discriminative Models** and **Probabilistic Graphical Models for Sequence Labeling**. It covers binary text classification via **Logistic Regression** and **Maximum Entropy (Log-Linear) Models** (with GIS, IIS, and Gradient Descent), as well as structured prediction via **Linear-Chain, Tree-Structured, and Skip-Chain Conditional Random Fields (CRFs)** benchmarked against generative (**Naive Bayes**, **HMM Baum-Welch**), locally-normalized (**MEMM**), and deep neural (**PyTorch BiLSTM-CRF**) baselines.
+This module provides a rigorous theoretical investigation and from-scratch Python implementation of **Discriminative and Generative Models** alongside **Probabilistic Sequence Labeling**. It covers binary text classification via **Logistic Regression** and **Maximum Entropy (Log-Linear) Models** (with GIS, IIS, and Gradient Descent) compared with generative **Naive Bayes**, as well as structured prediction via **Linear-Chain, Tree-Structured, and Skip-Chain Conditional Random Fields (CRFs)** benchmarked against generative (**HMM Baum-Welch**), locally-normalized (**MEMM**), and deep neural (**PyTorch BiLSTM-CRF**) baselines.
 
 ---
 
